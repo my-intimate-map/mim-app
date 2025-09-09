@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+body, html, #__nuxt {
+    height: 100%;
+    background-color: rgb(3, 8, 39);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Prevent nested scrolling containers */
+.min-h-screen {
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.leaflet-pane {
+    z-index: 1 !important;
+}
+
+.leaflet-control-attribution .leaflet-control {
+    z-index: 1 !important;
+    display: none;
+}
+
+#map > div.leaflet-control-container > div.leaflet-top.leaflet-left {
+    z-index: 2 !important;
+}
+
+#map > div.leaflet-control-container > div.leaflet-bottom.leaflet-right {
+    z-index: 2 !important;
+}
