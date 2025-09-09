@@ -7,7 +7,7 @@ export const useFriends = () => {
   const isLoading = ref(false);
   const error = ref('');
 
-  const API_BASE = 'http://localhost:8080/api';
+  const { public: { apiBase: API_BASE } } = useRuntimeConfig();
 
   // Fetch friends list
   const fetchFriends = async () => {

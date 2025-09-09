@@ -60,7 +60,7 @@ export const useLocations = (map?: Ref) => {
     weatherMood: '☀️ Sunny & Hot',
   });
 
-  const API_BASE = 'http://localhost:8080/api';
+  const { public: { apiBase: API_BASE } } = useRuntimeConfig();
 
   const fetchMyLocations = async () => {
     if (!token.value) return;

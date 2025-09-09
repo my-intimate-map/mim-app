@@ -91,6 +91,8 @@ const canUpdatePassword = computed(() => {
          newPassword.value.length >= 6;
 });
 
+const { public: { apiBase } } = useRuntimeConfig();
+
 async function updateUsername() {
   if (!username.value) return;
   
@@ -98,24 +100,18 @@ async function updateUsername() {
   statusMessage.value = null;
   
   try {
-    const response = await fetch('http://localhost:8080/api/auth/update-username', {
+    const response = await $fetch(`${apiBase}/auth/update-username`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': token.value
+        'Authorization': `Bearer ${token.value}`
       },
       body: JSON.stringify({ username: username.value })
     });
-
-    const data = await response.json();
     
-    if (response.ok) {
-      statusMessage.value = { type: 'success', text: 'Username updated successfully!' };
-      await fetchCurrentUserData(); // Refresh user data
-      username.value = ''; // Clear input
-    } else {
-      statusMessage.value = { type: 'error', text: data.message || 'Failed to update username' };
-    }
+    statusMessage.value = { type: 'success', text: 'Username updated successfully!' };
+    // await fetchCurrentUserData(); // Refresh user data (if available)
+    username.value = '';
   } catch (error) {
     statusMessage.value = { type: 'error', text: 'An error occurred while updating username' };
   } finally {
@@ -130,29 +126,23 @@ async function updatePassword() {
   statusMessage.value = null;
   
   try {
-    const response = await fetch('http://localhost:8080/api/auth/update-password', {
+    const response = await $fetch(`${apiBase}/auth/change-password`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': token.value
+        'Authorization': `Bearer ${token.value}`
       },
       body: JSON.stringify({
         currentPassword: currentPassword.value,
         newPassword: newPassword.value
       })
     });
-
-    const data = await response.json();
     
-    if (response.ok) {
-      statusMessage.value = { type: 'success', text: 'Password updated successfully!' };
-      // Clear password inputs
-      currentPassword.value = '';
-      newPassword.value = '';
-      confirmPassword.value = '';
-    } else {
-      statusMessage.value = { type: 'error', text: data.message || 'Failed to update password' };
-    }
+    statusMessage.value = { type: 'success', text: 'Password updated successfully!' };
+    // Clear password inputs
+    currentPassword.value = '';
+    newPassword.value = '';
+    confirmPassword.value = '';
   } catch (error) {
     statusMessage.value = { type: 'error', text: 'An error occurred while updating password' };
   } finally {

@@ -66,19 +66,19 @@ onUnmounted(() => {
   }
 });
 
+const { public: { apiBase } } = useRuntimeConfig();
+
 async function fetchActiveUsers() {
   loading.value = true;
   try {
-    const response = await fetch('http://localhost:8080/api/auth/active-users', {
+    const response = await $fetch(`${apiBase}/auth/active-users`, {
       headers: {
-        'Authorization': token.value
+        'Authorization': `Bearer ${token.value}`,
+        'Content-Type': 'application/json'
       }
     });
-    
-    if (response.ok) {
-      const data = await response.json();
-      activeUsers.value = data.users;
-    }
+
+    activeUsers.value = response.users || [];
   } catch (error) {
     console.error('Error fetching active users:', error);
   } finally {

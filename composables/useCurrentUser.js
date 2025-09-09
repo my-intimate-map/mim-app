@@ -9,7 +9,7 @@ export const useCurrentUser = () => {
     joinedDate: null
   });
 
-  const API_BASE = 'http://localhost:8080/api';
+  const { public: { apiBase: API_BASE } } = useRuntimeConfig();
 
   // Fetch current user profile
   const fetchUser = async () => {

@@ -82,12 +82,14 @@ const password = ref('');
 const error = ref('');
 const isLoading = ref(false);
 
+const { public: { apiBase } } = useRuntimeConfig();
+
 async function login() {
   error.value = '';
   isLoading.value = true;
   
   try {
-    const response = await $fetch('http://localhost:8080/api/auth/login', {
+    const response = await $fetch(`${apiBase}/auth/login`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -108,8 +110,7 @@ async function login() {
     // Redirect to map or dashboard
     router.push('/account');
   } catch (err) {
-    console.log('err', )
-    error.value = err.response._data.message;
+    error.value = err?.response?._data?.message || 'Login failed';
   } finally {
     isLoading.value = false;
   }

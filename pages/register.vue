@@ -96,12 +96,14 @@ const password = ref('');
 const error = ref('');
 const isLoading = ref(false);
 
+const { public: { apiBase } } = useRuntimeConfig();
+
 async function register() {
   error.value = '';
   isLoading.value = true;
   
   try {
-    const response = await fetch('http://localhost:8080/api/auth/register', {
+    const data = await $fetch(`${apiBase}/auth/register`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -112,12 +114,6 @@ async function register() {
         password: password.value,
       }),
     });
-    
-    const data = await response.json();
-    
-    if (!response.ok) {
-      throw new Error(data.message || 'Registration failed');
-    }
 
     // Store token using auth composable
     // setToken(data.token);
@@ -125,7 +121,7 @@ async function register() {
     // Redirect to map or dashboard
     router.push('/login');
   } catch (err) {
-    error.value = err.message;
+    error.value = err?.response?._data?.message || err.message || 'Registration failed';
   } finally {
     isLoading.value = false;
   }

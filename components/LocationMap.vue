@@ -149,9 +149,11 @@ function setCurrentLocation() {
   }
 }
 
+const { public: { apiBase } } = useRuntimeConfig();
+
 async function shareMap() {
   try {
-    const response = await fetch('http://localhost:8080/api/locations/share', {
+    const { shareId } = await $fetch(`${apiBase}/locations/share`, {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${token.value}`,
@@ -159,11 +161,8 @@ async function shareMap() {
       }
     });
 
-    if (response.ok) {
-      const { shareId } = await response.json();
-      shareLink.value = `${window.location.origin}/shared-map/${shareId}`;
-      showShareDialog.value = true;
-    }
+    shareLink.value = `${window.location.origin}/shared-map/${shareId}`;
+    showShareDialog.value = true;
   } catch (error) {
     console.error('Error sharing map:', error);
     alert('Failed to generate share link');

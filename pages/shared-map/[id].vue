@@ -70,20 +70,17 @@ onMounted(async () => {
   }
 });
 
+const { public: { apiBase } } = useRuntimeConfig();
+
 async function loadSharedMap() {
   try {
-    const response = await fetch(`http://localhost:8080/api/locations/shared/${route.params.id}`);
-    
-    if (!response.ok) {
-      throw new Error('Map not found or no longer available');
-    }
-    
-    sharedMap.value = await response.json();
+    const response = await $fetch(`${apiBase}/locations/shared/${route.params.id}`);
+    sharedMap.value = response;
     
     console.log('s-', sharedMap.value)
     
   } catch (err) {
-    error.value = err.message;
+    error.value = err?.response?._data?.message || err.message || 'Failed to load shared map';
   } finally {
     loading.value = false;
   }
